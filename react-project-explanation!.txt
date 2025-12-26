@@ -1,0 +1,234 @@
+🧾 Project Overview
+This is a Faculty Attendance Management System where:
+
+Faculty can log in securely.
+
+Faculty can mark attendance for students based on course, subject, semester, and division.
+
+Attendance is stored in MongoDB and also exported to Excel files.
+
+A separate Student Search feature allows students to check their attendance percentage without login.
+
+Attendance data is prevented from duplication for the same date and class.
+
+Faculty can download attendance Excel files after logging in.
+
+UI is responsive, mobile-first, and uses light/sky-blue theming.
+
+🗂️ File Structure (Client and Server)
+📁 client/ (React Frontend)
+📁 pages/
+File	Purpose
+Dashboard.jsx	Faculty login and renders DashboardContent after successful login
+DashboardContent.jsx	Attendance marking form for faculty
+Home.jsx	Homepage with navigation to faculty, student, and download sections
+StudentSearch.jsx	Allows students to check their attendance by roll number
+DownloadAttendance.jsx	Lists all attendance Excel files with download option (protected by login)
+
+📁 utils/ (optional)
+Can include helper functions (e.g. for formatting or validation)
+
+📄 App.jsx
+Main React Router setup to route pages like /, /dashboard, /studentsearch, /download.
+
+📄 .env
+Environment variables:
+
+
+
+
+
+
+📁 server/ (Express + MongoDB Backend)
+
+
+📁 controllers/
+File	Purpose
+attendanceController.js	Handles marking attendance, downloading files, fetching student data
+authController.js	Handles faculty login (ID/Name + password)
+
+📁 models/
+File	Purpose
+Attendance.js	MongoDB schema to store attendance entries
+Faculty.js	MongoDB schema to store faculty login credentials (id/name + password)
+
+📁 routes/
+File	Purpose
+attendanceRoutes.js	All /api/attendance/... endpoints
+authRoutes.js	Login route at /api/auth/login
+
+📁 utils/
+File	Purpose
+excelUtils.js	Reads/writes Excel sheets to update attendance automatically
+
+📁 excel/
+File	Purpose
+*.xlsx files	Attendance Excel files named like BCA_DBMS_5TH_A.xlsx
+
+📄 server.js (or index.js)
+Main Express server file:
+
+Connects to MongoDB
+
+Uses cors, express.json(), etc.
+
+Mounts all routes
+
+🔐 Login Flow
+Faculty login is done via ID or Name and Password.
+
+On successful login, faculty data is stored in localStorage.
+
+DashboardContent.jsx and DownloadAttendance.jsx check for this localStorage data to allow access.
+
+
+✅ Attendance Marking Flow
+Faculty selects:
+
+Course
+
+Subject
+
+Semester
+
+Division
+
+Date
+
+Student roll numbers marked as present
+
+Enrollment start and end (e.g. 1 to 60)
+
+Backend checks if attendance already exists for that combination and date.
+
+If yes → returns 409 conflict.
+
+If no → saves data to MongoDB and updates Excel.
+
+Excel file is created/updated under /server/excel.
+
+📊 Student Search Flow
+Students enter:
+
+Roll number
+
+Course
+
+Subject
+
+Semester
+
+Division
+
+Backend fetches attendance data and calculates:
+
+Total classes
+
+Present count
+
+Attendance percentage
+
+No login required.
+
+📂 Download Attendance Flow
+Faculty must be logged in.
+
+/download page lists all Excel files from /server/excel.
+
+Faculty clicks a "Download" button → triggers download.
+
+🔐 Security Notes
+Attendance can't be marked twice for same class/date.
+
+Only logged-in users can:
+
+Mark attendance
+
+Access the list of Excel files
+
+Login logic is reused in both Dashboard and DownloadAttendance components.
+
+🛠️ Technologies Used
+Frontend
+React
+
+React Bootstrap
+
+Axios
+
+Vite
+
+Backend
+Node.js
+
+Express.js
+
+MongoDB
+
+Mongoose
+
+XLSX (for Excel)
+
+dotenv, cors, etc.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+file structure 
+
+
+
+
+
+Faculty-Attendance-App/
+│
+├── client/                      # Frontend (React + Vite)
+│   ├── pages/
+│   │   ├── Dashboard.jsx            # Handles faculty login and renders DashboardContent
+│   │   ├── DashboardContent.jsx     # Attendance form shown after login
+|   |   |── DownloadAttendance.jsx   # Lists and downloads attendance files
+│   │   ├── Home.jsx                 # Landing page with nav to dashboard/student/download
+│   │   └── StudentSearch.jsx        # Page for students to check their attendance
+│   │
+│   ├── App.jsx                      # React Router setup
+│   ├── main.jsx                     # React entry point
+│   └── .env                         # Environment config (VITE_API_URL)
+│
+├── server/                       # Backend (Node.js + Express)
+│   ├── controllers/
+│   │   ├── attendanceController.js  # Mark attendance, get student data, list/download files
+│   │   └── authController.js        # Faculty login logic
+│   │
+│   ├── models/
+│   │   ├── Attendance.js            # Schema for storing attendance entries
+│   │   └── Faculty.js               # Schema for storing faculty credentials
+│   │
+│   ├── routes/
+│   │   ├── attendanceRoutes.js      # Routes for attendance actions
+│   │   └── authRoutes.js            # Route for login
+│   │
+│   ├── utils/
+│   │   └── excelUtils.js            # Reads and updates Excel attendance sheets
+│   │
+│   ├── excel/                       # Contains all Excel attendance files
+│   │   ├── BCA_DBMS_5TH_A.xlsx      # Example file
+│   │   └── ...                      # Other attendance files
+│   │
+│   └── server.js                    # Main Express server setup
+│
+└── README 

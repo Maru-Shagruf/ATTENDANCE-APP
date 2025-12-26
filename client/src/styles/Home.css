@@ -1,0 +1,21 @@
+.home-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(to right, #7fafff, #cde7ff);
+  padding-top: 50px;
+}
+
+.home-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.home-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.shadow-text {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
